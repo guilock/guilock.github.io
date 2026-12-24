@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowUpRight,
   CheckCircle2,
+  Eye,
   FileSearch,
   Network,
   ShieldAlert,
@@ -36,20 +37,33 @@ export default function ProjectsSection({
   const [activeFilter, setActiveFilter] = useState<
     "Todos" | "Segurança" | "Redes"
   >("Todos");
+  const [selectedCase, setSelectedCase] = useState<CaseStudy | null>(null);
+  const [hoveredId, setHoveredId] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!pokelabOpen) return;
+    if (!pokelabOpen && !selectedCase) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClosePokelab();
+      if (e.key === "Escape") {
+        onClosePokelab();
+        setSelectedCase(null);
+      }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [pokelabOpen, onClosePokelab]);
+  }, [pokelabOpen, selectedCase, onClosePokelab]);
 
   const filtered =
     activeFilter === "Todos"
       ? CASE_STUDIES
       : CASE_STUDIES.filter((item) => item.category === activeFilter);
+
+  const openDetails = (item: CaseStudy) => {
+    if (item.hasFullReport) {
+      onOpenPokelab();
+    } else {
+      setSelectedCase(item);
+    }
+  };
 
   return (
     <section id="projetos" className="relative scroll-mt-24 py-20 sm:py-24">
@@ -63,8 +77,8 @@ export default function ProjectsSection({
               Projetos e Casos
             </h2>
             <p className="mt-2 max-w-2xl text-sm text-[var(--text-muted)] sm:text-base">
-              Cada registro segue a estrutura de investigação técnica: objetivo, o que
-              aconteceu, o que foi executado e evidência verificável.
+              Visão enxuta para leitura rápida. Passe o mouse sobre um card para ver o
+              resumo técnico ou clique para abrir o registro completo.
             </p>
           </div>
 
@@ -95,25 +109,30 @@ export default function ProjectsSection({
           </div>
         </div>
 
-        <motion.div layout className="grid gap-6 lg:grid-cols-2">
+        <motion.div layout className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           <AnimatePresence mode="popLayout">
-            {filtered.map((item: CaseStudy, index: number) => (
-              <motion.article
-                key={item.id}
-                layout
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.96 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.28, delay: index * 0.04 }}
-                className={`glass-panel flex flex-col justify-between rounded-2xl p-6 ${
-                  item.id === "pokelab" ? "lg:col-span-2" : ""
-                }`}
-              >
-                <div>
-                  <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex items-center gap-2.5">
-                      <span className="font-mono-tech rounded-lg border border-[var(--border-strong)] bg-[var(--accent-soft)] px-2.5 py-1 text-xs font-semibold text-[var(--accent-strong)]">
+            {filtered.map((item: CaseStudy, index: number) => {
+              const isHovered = hoveredId === item.id;
+              return (
+                <motion.article
+                  key={item.id}
+                  layout
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.96 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.25, delay: index * 0.04 }}
+                  onMouseEnter={() => setHoveredId(item.id)}
+                  onMouseLeave={() =>
+                    setHoveredId((prev) => (prev === item.id ? null : prev))
+                  }
+                  className={`glass-panel group relative flex flex-col justify-between rounded-2xl p-5 ${
+                    item.id === "pokelab" ? "md:col-span-2 lg:col-span-2" : ""
+                  }`}
+                >
+                  <div>
+                    <div className="mb-3 flex items-center justify-between gap-2">
+                      <span className="font-mono-tech rounded-md border border-[var(--border-strong)] bg-[var(--accent-soft)] px-2 py-0.5 text-[11px] font-semibold text-[var(--accent-strong)]">
                         CASO {item.number}
                       </span>
                       <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-muted)]">
@@ -126,7 +145,14 @@ export default function ProjectsSection({
                       </span>
                     </div>
 
-                    <div className="flex flex-wrap gap-1.5">
+                    <h3 className="font-display text-lg font-bold tracking-tight">
+                      {item.title}
+                    </h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-muted)]">
+                      {item.subtitle}
+                    </p>
+
+                    <div className="mt-3.5 flex flex-wrap gap-1.5">
                       {item.tags.map((tag) => (
                         <span
                           key={tag}
@@ -136,87 +162,158 @@ export default function ProjectsSection({
                         </span>
                       ))}
                     </div>
+
+                    {/* Preview técnico ao passar o mouse */}
+                    <AnimatePresence initial={false}>
+                      {isHovered && (
+                        <motion.div
+                          initial={{ opacity: 0, height: 0 }}
+                          animate={{ opacity: 1, height: "auto" }}
+                          exit={{ opacity: 0, height: 0 }}
+                          transition={{ duration: 0.18 }}
+                          className="overflow-hidden"
+                        >
+                          <div className="mt-3.5 space-y-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)]/90 p-3 text-xs leading-relaxed text-[var(--text-muted)]">
+                            <p>
+                              <strong className="text-[var(--accent-strong)]">
+                                O que aconteceu:{" "}
+                              </strong>
+                              {item.whatHappened}
+                            </p>
+                            <p>
+                              <strong className="text-[var(--accent-strong)]">
+                                Evidência:{" "}
+                              </strong>
+                              {item.evidence}
+                            </p>
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
                   </div>
 
-                  <h3 className="font-display text-xl font-bold tracking-tight sm:text-2xl">
-                    {item.title}
-                  </h3>
-                  <p className="mt-1 text-sm text-[var(--text-muted)]">
-                    {item.subtitle}
-                  </p>
-
-                  <div
-                    className={`mt-5 grid gap-3 ${
-                      item.id === "pokelab" ? "sm:grid-cols-2" : "grid-cols-1"
-                    }`}
-                  >
-                    <div className="rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)]/60 p-3.5">
-                      <p className="font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[var(--accent-strong)]">
-                        Objetivo
-                      </p>
-                      <p className="mt-1 text-sm leading-relaxed text-[var(--text-muted)]">
-                        {item.objective}
-                      </p>
-                    </div>
-
-                    <div className="rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)]/60 p-3.5">
-                      <p className="font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[var(--accent-strong)]">
-                        O que aconteceu
-                      </p>
-                      <p className="mt-1 text-sm leading-relaxed text-[var(--text-muted)]">
-                        {item.whatHappened}
-                      </p>
-                    </div>
-
-                    <div className="rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)]/60 p-3.5">
-                      <p className="font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[var(--accent-strong)]">
-                        O que eu fiz
-                      </p>
-                      <p className="mt-1 text-sm leading-relaxed text-[var(--text-muted)]">
-                        {item.whatIDid}
-                      </p>
-                    </div>
-
-                    <div className="rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)]/60 p-3.5">
-                      <p className="font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[var(--accent-strong)]">
-                        Evidência
-                      </p>
-                      <p className="mt-1 text-sm leading-relaxed text-[var(--text-muted)]">
-                        {item.evidence}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-[var(--border)] pt-4">
-                  {item.hasFullReport && (
+                  <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-[var(--border)] pt-3.5">
                     <button
                       type="button"
-                      onClick={onOpenPokelab}
-                      className="inline-flex items-center gap-2 rounded-xl bg-[var(--accent)] px-4 py-2 text-sm font-medium text-white transition-all hover:brightness-110"
+                      onClick={() => openDetails(item)}
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-3 py-1.5 text-xs font-medium text-white transition-all hover:brightness-110"
                     >
-                      <FileSearch className="h-4 w-4" />
-                      Ler relatório completo (IOCs, DNS e MITRE)
+                      {item.hasFullReport ? (
+                        <>
+                          <FileSearch className="h-3.5 w-3.5" />
+                          Ler relatório completo
+                        </>
+                      ) : (
+                        <>
+                          <Eye className="h-3.5 w-3.5" />
+                          Ver detalhes
+                        </>
+                      )}
                     </button>
-                  )}
 
-                  {item.href && (
-                    <a
-                      href={item.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-strong)] bg-[var(--accent-soft)] px-4 py-2 text-sm font-medium text-[var(--text)] transition-colors hover:bg-[var(--accent)] hover:text-white"
-                    >
-                      {item.hrefLabel ?? "Ver evidência no GitHub"}
-                      <ArrowUpRight className="h-4 w-4" />
-                    </a>
-                  )}
-                </div>
-              </motion.article>
-            ))}
+                    {item.href && (
+                      <a
+                        href={item.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] px-3 py-1.5 text-xs font-medium text-[var(--text-muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text)]"
+                      >
+                        GitHub
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                      </a>
+                    )}
+                  </div>
+                </motion.article>
+              );
+            })}
           </AnimatePresence>
         </motion.div>
       </div>
+
+      {/* Modal rápido para Labs 04-07 */}
+      <AnimatePresence>
+        {selectedCase && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setSelectedCase(null)}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="case-modal-title"
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 12 }}
+              transition={{ duration: 0.18 }}
+              onClick={(e) => e.stopPropagation()}
+              className="max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[var(--border-strong)] bg-[var(--bg)] p-6 shadow-2xl"
+            >
+              <div className="flex items-start justify-between gap-4 border-b border-[var(--border)] pb-4">
+                <div>
+                  <p className="font-mono-tech text-xs uppercase tracking-[0.2em] text-[var(--accent-strong)]">
+                    Caso {selectedCase.number} · {selectedCase.category}
+                  </p>
+                  <h3
+                    id="case-modal-title"
+                    className="font-display mt-1 text-xl font-bold sm:text-2xl"
+                  >
+                    {selectedCase.title}
+                  </h3>
+                  <p className="mt-1 text-sm text-[var(--text-muted)]">
+                    {selectedCase.subtitle}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setSelectedCase(null)}
+                  aria-label="Fechar detalhes"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[var(--border)] text-[var(--text-muted)] hover:border-[var(--border-strong)] hover:text-[var(--text)]"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+
+              <div className="mt-5 grid gap-3">
+                {[
+                  { label: "Objetivo", value: selectedCase.objective },
+                  { label: "O que aconteceu", value: selectedCase.whatHappened },
+                  { label: "O que eu fiz", value: selectedCase.whatIDid },
+                  { label: "Evidência", value: selectedCase.evidence },
+                ].map((block) => (
+                  <div
+                    key={block.label}
+                    className="rounded-xl border border-[var(--border)] bg-[var(--bg-card)] p-4"
+                  >
+                    <p className="font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[var(--accent-strong)]">
+                      {block.label}
+                    </p>
+                    <p className="mt-1 text-sm leading-relaxed text-[var(--text-muted)]">
+                      {block.value}
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+              {selectedCase.href && (
+                <div className="mt-5 flex justify-end border-t border-[var(--border)] pt-4">
+                  <a
+                    href={selectedCase.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent)] px-4 py-2 text-sm font-medium text-white transition-all hover:brightness-110"
+                  >
+                    {selectedCase.hrefLabel ?? "Abrir no GitHub"}
+                    <ArrowUpRight className="h-4 w-4" />
+                  </a>
+                </div>
+              )}
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Modal do relatório completo POKELAB */}
       <AnimatePresence>

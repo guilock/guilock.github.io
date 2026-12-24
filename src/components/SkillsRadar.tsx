@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   CheckCircle2,
@@ -17,6 +17,7 @@ import {
 
 interface SkillsRadarProps {
   onOpenPokelab: () => void;
+  selectedDomainId?: string;
 }
 
 interface ProofItem {
@@ -40,8 +41,8 @@ interface RadarDomain {
 const RADAR_DOMAINS: RadarDomain[] = [
   {
     id: "redes",
-    shortLabel: "Redes & NOC",
-    title: "Redes e Fundamentos de NOC",
+    shortLabel: "Redes & Infra",
+    title: "Redes e Infraestrutura",
     stageLabel: "Base prática sólida",
     level: 0.56,
     summary:
@@ -107,8 +108,8 @@ const RADAR_DOMAINS: RadarDomain[] = [
   },
   {
     id: "ferramentas",
-    shortLabel: "Labs & Linux",
-    title: "Ferramentas de Lab e Linux",
+    shortLabel: "Ofensiva & Labs",
+    title: "Segurança Ofensiva, Labs e Linux",
     stageLabel: "Prática guiada (158 salas)",
     level: 0.54,
     summary:
@@ -142,8 +143,8 @@ const RADAR_DOMAINS: RadarDomain[] = [
   },
   {
     id: "soc",
-    shortLabel: "Triagem SOC",
-    title: "Triagem SOC e Análise de Phishing",
+    shortLabel: "Defesa & SOC",
+    title: "Defesa, Triagem SOC e Phishing",
     stageLabel: "Em desenvolvimento",
     level: 0.36,
     summary:
@@ -194,8 +195,8 @@ const RADAR_DOMAINS: RadarDomain[] = [
   },
   {
     id: "cloud",
-    shortLabel: "Cloud & IAM",
-    title: "Cloud, Identidade e Governança",
+    shortLabel: "Cloud, IAM & GRC",
+    title: "Cloud, Identidade e Governança (GRC)",
     stageLabel: "Meta de estudo",
     level: 0.22,
     summary:
@@ -242,10 +243,19 @@ function polarToCartesian(index: number, total: number, radius: number) {
   };
 }
 
-export default function SkillsRadar({ onOpenPokelab }: SkillsRadarProps) {
+export default function SkillsRadar({
+  onOpenPokelab,
+  selectedDomainId,
+}: SkillsRadarProps) {
   const [activeIndex, setActiveIndex] = useState<number>(0);
 
-  const activeDomain = RADAR_DOMAINS[activeIndex];
+  useEffect(() => {
+    if (!selectedDomainId) return;
+    const idx = RADAR_DOMAINS.findIndex((d) => d.id === selectedDomainId);
+    if (idx >= 0) setActiveIndex(idx);
+  }, [selectedDomainId]);
+
+  const activeDomain = RADAR_DOMAINS[activeIndex] ?? RADAR_DOMAINS[0];
 
   const dataPoints = RADAR_DOMAINS.map((domain, i) =>
     polarToCartesian(i, RADAR_DOMAINS.length, MAX_R * domain.level)
@@ -259,15 +269,15 @@ export default function SkillsRadar({ onOpenPokelab }: SkillsRadarProps) {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="mb-10">
           <p className="font-mono-tech mb-2 text-xs uppercase tracking-[0.2em] text-[var(--accent-strong)]">
-            Mapa realista · Júnior em formação
+            Mapa realista · Segurança da Informação
           </p>
           <h2 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
             Mapa de Skills
           </h2>
           <p className="mt-2 max-w-2xl text-sm text-[var(--text-muted)] sm:text-base">
-            Retrato honesto da minha evolução frente aos pilares de NOC e SOC: a área
-            preenchida mostra o que já pratiquei com evidência e o espaço externo mostra
-            os temas em estudo para especialização.
+            Retrato honesto da minha evolução frente aos principais pilares de Segurança
+            da Informação, Redes, NOC e SOC: a área preenchida mostra o que já pratiquei
+            com evidência e o espaço externo representa o caminho de especialização.
           </p>
         </div>
 
