@@ -44,7 +44,7 @@ export default function Navbar() {
     <header className="fixed inset-x-0 top-0 z-50 border-b border-[var(--border)] bg-[var(--bg-elevated)] backdrop-blur-xl">
       <motion.div
         style={{ scaleX }}
-        className="h-[2px] origin-left bg-gradient-to-r from-purple-500 via-fuchsia-400 to-sky-400"
+        className="h-[2px] origin-left bg-gradient-to-r from-blue-500 via-sky-400 to-cyan-300"
       />
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
         <a
@@ -55,7 +55,7 @@ export default function Navbar() {
             <Shield className="h-4 w-4" />
           </span>
           <span className="font-display text-base tracking-tight">
-            guilock<span className="text-[var(--accent-strong)]">.</span>
+            Guilherme<span className="text-[var(--accent-strong)]">.</span>
           </span>
         </a>
 

@@ -1,39 +1,39 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #08060e;
-  --bg-elevated: rgba(18, 13, 31, 0.72);
-  --bg-card: rgba(20, 15, 36, 0.68);
-  --bg-card-hover: rgba(30, 22, 54, 0.84);
-  --text: #f3f0fa;
-  --text-muted: #a89ec2;
-  --text-subtle: #7d7399;
-  --border: rgba(168, 85, 247, 0.22);
-  --border-strong: rgba(192, 132, 252, 0.45);
-  --accent: #a855f7;
-  --accent-strong: #c084fc;
-  --accent-soft: rgba(168, 85, 247, 0.14);
+  --bg: #050914;
+  --bg-elevated: rgba(10, 18, 36, 0.78);
+  --bg-card: rgba(12, 22, 44, 0.7);
+  --bg-card-hover: rgba(18, 32, 64, 0.86);
+  --text: #f0f5ff;
+  --text-muted: #9eb0d0;
+  --text-subtle: #6e82a8;
+  --border: rgba(59, 130, 246, 0.24);
+  --border-strong: rgba(96, 165, 250, 0.5);
+  --accent: #2563eb;
+  --accent-strong: #60a5fa;
+  --accent-soft: rgba(59, 130, 246, 0.15);
   --cyan-node: #38bdf8;
-  --grid-dot: rgba(168, 85, 247, 0.12);
-  --shadow-glow: 0 0 40px -12px rgba(168, 85, 247, 0.35);
+  --grid-dot: rgba(59, 130, 246, 0.13);
+  --shadow-glow: 0 0 40px -12px rgba(59, 130, 246, 0.38);
 }
 
 html.light {
-  --bg: #f6f4fb;
-  --bg-elevated: rgba(255, 255, 255, 0.82);
-  --bg-card: rgba(255, 255, 255, 0.78);
-  --bg-card-hover: rgba(250, 247, 255, 0.96);
-  --text: #161124;
-  --text-muted: #4b4263;
-  --text-subtle: #6b6185;
-  --border: rgba(124, 58, 237, 0.18);
-  --border-strong: rgba(124, 58, 237, 0.42);
-  --accent: #7c3aed;
-  --accent-strong: #6d28d9;
-  --accent-soft: rgba(124, 58, 237, 0.1);
+  --bg: #f3f7fc;
+  --bg-elevated: rgba(255, 255, 255, 0.86);
+  --bg-card: rgba(255, 255, 255, 0.82);
+  --bg-card-hover: rgba(244, 249, 255, 0.98);
+  --text: #0f172a;
+  --text-muted: #3f4f6b;
+  --text-subtle: #5f7191;
+  --border: rgba(37, 99, 235, 0.18);
+  --border-strong: rgba(37, 99, 235, 0.45);
+  --accent: #1d4ed8;
+  --accent-strong: #2563eb;
+  --accent-soft: rgba(37, 99, 235, 0.1);
   --cyan-node: #0284c7;
-  --grid-dot: rgba(124, 58, 237, 0.1);
-  --shadow-glow: 0 12px 32px -12px rgba(109, 40, 217, 0.18);
+  --grid-dot: rgba(37, 99, 235, 0.1);
+  --shadow-glow: 0 12px 32px -12px rgba(29, 78, 216, 0.18);
 }
 
 html {
@@ -47,7 +47,7 @@ body {
   color: var(--text);
   font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
   background-image:
-    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(139, 92, 246, 0.22), transparent 65%),
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(37, 99, 235, 0.24), transparent 65%),
     radial-gradient(circle, var(--grid-dot) 1px, transparent 1px);
   background-size: 100% 100%, 28px 28px;
   background-attachment: fixed;
@@ -63,14 +63,14 @@ body {
 }
 
 .headline-gradient {
-  background-image: linear-gradient(90deg, #d8b4fe 0%, #f0abfc 50%, #7dd3fc 100%);
+  background-image: linear-gradient(90deg, #93c5fd 0%, #38bdf8 55%, #60a5fa 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 html.light .headline-gradient {
-  background-image: linear-gradient(90deg, #5b21b6 0%, #9333ea 55%, #0369a1 100%);
+  background-image: linear-gradient(90deg, #1e3a8a 0%, #2563eb 55%, #0284c7 100%);
 }
 
 .glass-panel {
@@ -107,9 +107,9 @@ html.light .headline-gradient {
   font-size: 0.72rem;
   line-height: 1.35;
   text-align: center;
-  background: #140e24;
-  color: #f3f0fa;
-  border: 1px solid rgba(192, 132, 252, 0.45);
+  background: #0b1326;
+  color: #f0f5ff;
+  border: 1px solid rgba(96, 165, 250, 0.45);
   box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
   transition: opacity 0.14s ease, transform 0.14s ease;
   z-index: 40;

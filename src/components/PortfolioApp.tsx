@@ -22,7 +22,7 @@ import {
 } from "@/data/portfolio";
 import Navbar from "./Navbar";
 import NetworkGraphCanvas from "./NetworkGraphCanvas";
-import SkillsTree from "./SkillsTree";
+import SkillsRadar from "./SkillsRadar";
 import ProjectsSection from "./ProjectsSection";
 import BadgesSection from "./BadgesSection";
 
@@ -154,8 +154,8 @@ export default function PortfolioApp() {
             </div>
           </section>
 
-          {/* 3. ÁRVORE INTERATIVA DE SKILLS */}
-          <SkillsTree onOpenPokelab={openPokelab} />
+          {/* 3. GRÁFICO RADAR DE SKILLS */}
+          <SkillsRadar onOpenPokelab={openPokelab} />
 
           {/* 4. PROJETOS E CASOS */}
           <ProjectsSection
@@ -303,7 +303,7 @@ export default function PortfolioApp() {
         <footer className="border-t border-[var(--border)] py-8">
           <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 text-xs text-[var(--text-subtle)] sm:flex-row sm:px-6">
             <p>
-              © {new Date().getFullYear()} {SITE_META.name} ({SITE_META.handle}).
+              © {new Date().getFullYear()} {SITE_META.name}.
             </p>
             <p className="font-mono-tech">
               Redes · NOC · SOC · Publicado via GitHub Pages

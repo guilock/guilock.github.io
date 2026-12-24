@@ -60,13 +60,13 @@ export default function NetworkGraphCanvas() {
       ctx.clearRect(0, 0, width, height);
 
       const maxDist = width < 640 ? 115 : 155;
-      const lineRgb = isLight ? "109, 40, 217" : "168, 85, 247";
+      const lineRgb = isLight ? "29, 78, 216" : "59, 130, 246";
       const nodeColor = isLight
-        ? "rgba(109, 40, 217, 0.72)"
-        : "rgba(192, 132, 252, 0.85)";
+        ? "rgba(29, 78, 216, 0.72)"
+        : "rgba(96, 165, 250, 0.88)";
       const accentColor = isLight
-        ? "rgba(2, 132, 199, 0.85)"
-        : "rgba(56, 189, 248, 0.9)";
+        ? "rgba(2, 132, 199, 0.88)"
+        : "rgba(56, 189, 248, 0.95)";
 
       for (let i = 0; i < nodes.length; i++) {
         const a = nodes[i];
@@ -118,8 +118,8 @@ export default function NetworkGraphCanvas() {
           ctx.beginPath();
           ctx.arc(n.x, n.y, n.radius + 4, 0, Math.PI * 2);
           ctx.strokeStyle = isLight
-            ? "rgba(109, 40, 217, 0.22)"
-            : "rgba(192, 132, 252, 0.25)";
+            ? "rgba(29, 78, 216, 0.24)"
+            : "rgba(96, 165, 250, 0.28)";
           ctx.lineWidth = 1;
           ctx.stroke();
         }

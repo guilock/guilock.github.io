@@ -23,7 +23,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Guilherme Souza | Analista de Redes e Segurança da Informação",
   description:
-    "Portfólio técnico de Guilherme Souza (guilock): foco em Redes, NOC e SOC, análise de logs, triagem de alertas, laboratórios de Packet Tracer e estudos de caso.",
+    "Portfólio técnico de Guilherme Souza: foco em Redes, NOC e SOC, análise de logs, triagem de alertas, laboratórios de Packet Tracer e estudos de caso.",
   openGraph: {
     title: "Guilherme Souza | Redes · NOC · SOC",
     description:
@@ -65,7 +65,7 @@ export default function RootLayout({
         />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className="antialiased selection:bg-purple-500/30 selection:text-purple-100">
+      <body className="antialiased selection:bg-blue-500/30 selection:text-blue-100">
         {children}
       </body>
     </html>
