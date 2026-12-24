@@ -54,8 +54,7 @@ export const SITE_META = {
     "https://www.credly.com/badges/828bd638-7892-4e87-a39b-2788e592cc19",
   credlyProfileUrl:
     "https://www.credly.com/users/guilherme-souza.0d911c8c",
-  credlyImageUrl:
-    "https://images.credly.com/images/5bdd6a39-3e03-4444-9510-ecff80c9ce79/image.png",
+  credlyImageUrl: "/badges-cisco/networking-basics.png",
   cvUrl: "/curriculo-guilherme.pdf",
 };
 
