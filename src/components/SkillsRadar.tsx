@@ -1,28 +1,52 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
+  Activity,
+  BarChart3,
+  Bug,
   CheckCircle2,
   Cloud,
+  Code2,
   Compass,
+  Cpu,
+  Database,
   ExternalLink,
+  FileCode2,
   FileSearch,
+  FileSpreadsheet,
+  FolderKey,
+  Globe,
+  HardDrive,
+  KeyRound,
+  Layers,
+  Lock,
+  MailWarning,
   Network,
   Radar,
+  Search,
+  Server,
+  Shield,
+  ShieldAlert,
   ShieldCheck,
   Terminal,
+  Ticket,
+  Wifi,
   Wrench,
 } from "lucide-react";
 
 interface SkillsRadarProps {
   onOpenPokelab: () => void;
-  selectedDomainId?: string;
 }
 
-interface ProofItem {
-  name: string;
-  proofLabel: string;
+interface SkillTag {
+  label: string;
+  icon: React.ReactNode;
+}
+
+interface ProofLink {
+  label: string;
   href?: string;
   internalAction?: "pokelab";
 }
@@ -33,10 +57,13 @@ interface RadarDomain {
   title: string;
   stageLabel: string;
   level: number; // 0..1 relativo ao nível especialista (1.0)
-  summary: string;
-  practiced: ProofItem[];
-  studying: string[];
+  practiced: SkillTag[];
+  studying: SkillTag[];
+  proofs: ProofLink[];
 }
+
+const iconCls = "h-3.5 w-3.5 shrink-0 text-[var(--accent-strong)]";
+const studyIconCls = "h-3.5 w-3.5 shrink-0 text-[var(--text-subtle)]";
 
 const RADAR_DOMAINS: RadarDomain[] = [
   {
@@ -45,66 +72,63 @@ const RADAR_DOMAINS: RadarDomain[] = [
     title: "Redes e Infraestrutura",
     stageLabel: "Base prática sólida",
     level: 0.56,
-    summary:
-      "Fundamentos de redes concluídos com prática em Packet Tracer e diagnóstico por camadas.",
     practiced: [
+      { label: "TCP/IP", icon: <Network className={iconCls} /> },
+      { label: "Modelo OSI", icon: <Layers className={iconCls} /> },
+      { label: "Subnetting", icon: <Cpu className={iconCls} /> },
+      { label: "ARP", icon: <Wifi className={iconCls} /> },
+      { label: "DHCP", icon: <Server className={iconCls} /> },
+      { label: "DNS", icon: <Globe className={iconCls} /> },
+      { label: "HTTP/HTTPS", icon: <Lock className={iconCls} /> },
+      { label: "FTP", icon: <HardDrive className={iconCls} /> },
+      { label: "SSH", icon: <Terminal className={iconCls} /> },
+      { label: "ICMP / Ping", icon: <Activity className={iconCls} /> },
+      { label: "Packet Tracer", icon: <Network className={iconCls} /> },
+    ],
+    studying: [
+      { label: "VLANs", icon: <Layers className={studyIconCls} /> },
+      { label: "STP", icon: <Network className={studyIconCls} /> },
+      { label: "OSPF", icon: <Globe className={studyIconCls} /> },
+      { label: "SNMP", icon: <Activity className={studyIconCls} /> },
+      { label: "Zabbix", icon: <Radar className={studyIconCls} /> },
+      { label: "CCNA", icon: <Shield className={studyIconCls} /> },
+    ],
+    proofs: [
       {
-        name: "TCP/IP e modelos OSI",
-        proofLabel: "Página Cisco no blog",
+        label: "Cisco Networking Basics (blog)",
         href: "https://guilock.github.io/estudos/cisco-networking-basics",
       },
       {
-        name: "ARP, subnetting e rede roteada (Lab 04)",
-        proofLabel: "GitHub · network-labs",
-        href: "https://github.com/Guilock/network-labs/tree/main/04-fluxo-de-trafego-rede-roteada",
-      },
-      {
-        name: "Montagem de LAN, DHCP e IP fixo (Lab 05)",
-        proofLabel: "GitHub · network-labs",
-        href: "https://github.com/Guilock/network-labs/tree/main/05-criar-uma-lan",
-      },
-      {
-        name: "Serviços FTP, Telnet/SSH e diagnóstico com ping (Labs 06–07)",
-        proofLabel: "GitHub · network-labs",
+        label: "Labs Packet Tracer 04–07 (GitHub)",
         href: "https://github.com/Guilock/network-labs",
       },
-    ],
-    studying: [
-      "VLANs avançadas, trunking e STP em ambientes maiores",
-      "Roteamento dinâmico (OSPF) e monitoramento SNMP/Zabbix",
-      "Aprofundamento rumo a certificações de redes (CCNA)",
     ],
   },
   {
     id: "operacao",
     shortLabel: "Operação & APIs",
-    title: "Operação, APIs e Logs",
+    title: "Operação, APIs e Dados",
     stageLabel: "Uso diário em produção",
     level: 0.62,
-    summary:
-      "Frente com maior prática em ambiente real de trabalho desde mar/2025.",
     practiced: [
-      {
-        name: "Validação de integrações via API (Postman)",
-        proofLabel: "Rotina diária em produção",
-      },
-      {
-        name: "Análise de logs e investigação de falhas",
-        proofLabel: "Rotina diária em produção",
-      },
-      {
-        name: "Relatórios e indicadores (Excel e Power BI)",
-        proofLabel: "Rotina diária em produção",
-      },
-      {
-        name: "Atendimento a clientes e gestão de chamados",
-        proofLabel: "Rotina diária em produção",
-      },
+      { label: "Postman", icon: <Globe className={iconCls} /> },
+      { label: "API REST", icon: <Code2 className={iconCls} /> },
+      { label: "Logs", icon: <FileSearch className={iconCls} /> },
+      { label: "Excel", icon: <FileSpreadsheet className={iconCls} /> },
+      { label: "Power BI", icon: <BarChart3 className={iconCls} /> },
+      { label: "Power Query", icon: <Database className={iconCls} /> },
+      { label: "SQL", icon: <Database className={iconCls} /> },
+      { label: "MySQL", icon: <Server className={iconCls} /> },
+      { label: "C#", icon: <FileCode2 className={iconCls} /> },
+      { label: "Chamados", icon: <Ticket className={iconCls} /> },
     ],
     studying: [
-      "Automação de rotinas operacionais com scripts (Python/Bash)",
-      "Monitoramento ativo de SLAs e dashboards de disponibilidade",
+      { label: "Python", icon: <Code2 className={studyIconCls} /> },
+      { label: "Bash", icon: <Terminal className={studyIconCls} /> },
+      { label: "Observabilidade", icon: <Activity className={studyIconCls} /> },
+      { label: "Automação", icon: <Wrench className={studyIconCls} /> },
     ],
+    proofs: [],
   },
   {
     id: "ferramentas",
@@ -112,33 +136,35 @@ const RADAR_DOMAINS: RadarDomain[] = [
     title: "Segurança Ofensiva, Labs e Linux",
     stageLabel: "Prática guiada (158 salas)",
     level: 0.54,
-    summary:
-      "Prática contínua em máquinas virtuais no TryHackMe (Jr Penetration Tester em 71%).",
     practiced: [
-      {
-        name: "Nmap (5 salas) e Wireshark",
-        proofLabel: "Página TryHackMe no blog",
-        href: "https://guilock.github.io/estudos/tryhackme",
-      },
-      {
-        name: "Burp Suite (3 salas), Gobuster, ffuf e SQLMap",
-        proofLabel: "Página TryHackMe no blog",
-        href: "https://guilock.github.io/estudos/tryhackme",
-      },
-      {
-        name: "Metasploit (3 salas), Hydra e John the Ripper",
-        proofLabel: "Página TryHackMe no blog",
-        href: "https://guilock.github.io/estudos/tryhackme",
-      },
-      {
-        name: "Linux e escalação de privilégios (4 salas)",
-        proofLabel: "Página TryHackMe no blog",
-        href: "https://guilock.github.io/estudos/tryhackme",
-      },
+      { label: "Nmap", icon: <Radar className={iconCls} /> },
+      { label: "Wireshark", icon: <Activity className={iconCls} /> },
+      { label: "Burp Suite", icon: <Bug className={iconCls} /> },
+      { label: "Metasploit", icon: <ShieldAlert className={iconCls} /> },
+      { label: "Gobuster", icon: <Search className={iconCls} /> },
+      { label: "ffuf", icon: <Search className={iconCls} /> },
+      { label: "Hydra", icon: <KeyRound className={iconCls} /> },
+      { label: "John the Ripper", icon: <Lock className={iconCls} /> },
+      { label: "SQLMap", icon: <Database className={iconCls} /> },
+      { label: "OWASP Top 10", icon: <Shield className={iconCls} /> },
+      { label: "Linux", icon: <Terminal className={iconCls} /> },
+      { label: "Privilege Escalation", icon: <FolderKey className={iconCls} /> },
+      { label: "Parrot OS", icon: <Terminal className={iconCls} /> },
     ],
     studying: [
-      "Concluir os 29% restantes da trilha Jr Penetration Tester",
-      "Análise avançada de capturas PCAP e hardening de servidores Linux",
+      { label: "Análise PCAP", icon: <Activity className={studyIconCls} /> },
+      { label: "Hardening Linux", icon: <Shield className={studyIconCls} /> },
+      { label: "Pentest Web", icon: <Bug className={studyIconCls} /> },
+    ],
+    proofs: [
+      {
+        label: "Salas verificadas (blog)",
+        href: "https://guilock.github.io/estudos/tryhackme",
+      },
+      {
+        label: "Perfil TryHackMe",
+        href: "https://tryhackme.com/p/ahorsewhithnoname",
+      },
     ],
   },
   {
@@ -147,29 +173,30 @@ const RADAR_DOMAINS: RadarDomain[] = [
     title: "Defesa, Triagem SOC e Phishing",
     stageLabel: "Em desenvolvimento",
     level: 0.36,
-    summary:
-      "Primeiros cenários concluídos no simulador de SOC (trilha em 11%) e análise real de phishing.",
     practiced: [
-      {
-        name: "Análise passiva de phishing (SPF/DKIM/DMARC e DNS)",
-        proofLabel: "Caso POKELAB (abrir)",
-        internalAction: "pokelab",
-      },
-      {
-        name: "Mapeamento MITRE ATT&CK (T1566 e T1656)",
-        proofLabel: "Caso POKELAB (abrir)",
-        internalAction: "pokelab",
-      },
-      {
-        name: "SOC L1 Alert Triage e 5 badges do simulador SOC",
-        proofLabel: "TryHackMe · perfil público",
-        href: "https://guilock.github.io/estudos/tryhackme",
-      },
+      { label: "SOC L1", icon: <ShieldCheck className={iconCls} /> },
+      { label: "Phishing", icon: <MailWarning className={iconCls} /> },
+      { label: "SPF", icon: <Lock className={iconCls} /> },
+      { label: "DKIM", icon: <KeyRound className={iconCls} /> },
+      { label: "DMARC", icon: <Shield className={iconCls} /> },
+      { label: "MITRE ATT&CK", icon: <Radar className={iconCls} /> },
+      { label: "IOCs", icon: <FileSearch className={iconCls} /> },
     ],
     studying: [
-      "Avançar a trilha SOC Level 1 (análise de endpoints e memória)",
-      "Investigação de incidentes em múltiplas fontes de log",
-      "Playbooks de contenção, erradicação e resposta a incidentes",
+      { label: "Incident Response", icon: <ShieldAlert className={studyIconCls} /> },
+      { label: "EDR / Endpoints", icon: <Cpu className={studyIconCls} /> },
+      { label: "Threat Hunting", icon: <Search className={studyIconCls} /> },
+      { label: "Playbooks", icon: <FileCode2 className={studyIconCls} /> },
+    ],
+    proofs: [
+      {
+        label: "Abrir Caso POKELAB",
+        internalAction: "pokelab",
+      },
+      {
+        label: "Trilha SOC Level 1 (blog)",
+        href: "https://guilock.github.io/estudos/tryhackme",
+      },
     ],
   },
   {
@@ -178,40 +205,46 @@ const RADAR_DOMAINS: RadarDomain[] = [
     title: "SIEM, Wazuh e Regras Sigma",
     stageLabel: "Início / conceitual",
     level: 0.26,
-    summary:
-      "Conceitos estruturados no blog de estudos; foco dos próximos laboratórios práticos.",
     practiced: [
-      {
-        name: "Conceitos de SIEM, Wazuh e estrutura de regras Sigma",
-        proofLabel: "Página Sigma e Wazuh no blog",
-        href: "https://guilock.github.io/estudos/sigma-e-wazuh",
-      },
+      { label: "SIEM", icon: <Radar className={iconCls} /> },
+      { label: "Wazuh", icon: <ShieldCheck className={iconCls} /> },
+      { label: "Sigma", icon: <FileCode2 className={iconCls} /> },
     ],
     studying: [
-      "Subir laboratório próprio com Wazuh coletando logs Linux/Windows",
-      "Escrever e validar primeiras regras de detecção em Sigma",
-      "Correlação de eventos e redução de falsos positivos",
+      { label: "Correlação", icon: <Layers className={studyIconCls} /> },
+      { label: "Sysmon", icon: <Activity className={studyIconCls} /> },
+      { label: "Detection Rules", icon: <ShieldAlert className={studyIconCls} /> },
+      { label: "Tuning", icon: <Wrench className={studyIconCls} /> },
+    ],
+    proofs: [
+      {
+        label: "Sigma e Wazuh (blog)",
+        href: "https://guilock.github.io/estudos/sigma-e-wazuh",
+      },
     ],
   },
   {
     id: "cloud",
     shortLabel: "Cloud, IAM & GRC",
-    title: "Cloud, Identidade e Governança (GRC)",
+    title: "Cloud, Identidade e Governança",
     stageLabel: "Meta de estudo",
     level: 0.22,
-    summary:
-      "Frente em formação pela graduação em Segurança da Informação e preparação para SC-900.",
     practiced: [
-      {
-        name: "Graduação em Segurança da Informação (EAD · 2026–2029)",
-        proofLabel: "Roteiros da Gran no blog",
-        href: "https://guilock.github.io/estudos/",
-      },
+      { label: "PCI-DSS", icon: <Lock className={iconCls} /> },
+      { label: "InfoSec (EAD)", icon: <Shield className={iconCls} /> },
     ],
     studying: [
-      "Certificação Microsoft SC-900 (segurança, conformidade e identidade)",
-      "Fundamentos de Active Directory, Entra ID e controle de acesso",
-      "Conceitos de segurança em nuvem e frameworks (ISO 27001 / NIST)",
+      { label: "SC-900", icon: <Cloud className={studyIconCls} /> },
+      { label: "Active Directory", icon: <Server className={studyIconCls} /> },
+      { label: "Entra ID / IAM", icon: <KeyRound className={studyIconCls} /> },
+      { label: "ISO 27001", icon: <ShieldCheck className={studyIconCls} /> },
+      { label: "NIST CSF", icon: <Layers className={studyIconCls} /> },
+    ],
+    proofs: [
+      {
+        label: "Blog de estudos",
+        href: "https://guilock.github.io/estudos/",
+      },
     ],
   },
 ];
@@ -243,17 +276,8 @@ function polarToCartesian(index: number, total: number, radius: number) {
   };
 }
 
-export default function SkillsRadar({
-  onOpenPokelab,
-  selectedDomainId,
-}: SkillsRadarProps) {
+export default function SkillsRadar({ onOpenPokelab }: SkillsRadarProps) {
   const [activeIndex, setActiveIndex] = useState<number>(0);
-
-  useEffect(() => {
-    if (!selectedDomainId) return;
-    const idx = RADAR_DOMAINS.findIndex((d) => d.id === selectedDomainId);
-    if (idx >= 0) setActiveIndex(idx);
-  }, [selectedDomainId]);
 
   const activeDomain = RADAR_DOMAINS[activeIndex] ?? RADAR_DOMAINS[0];
 
@@ -275,9 +299,8 @@ export default function SkillsRadar({
             Mapa de Skills
           </h2>
           <p className="mt-2 max-w-2xl text-sm text-[var(--text-muted)] sm:text-base">
-            Retrato honesto da minha evolução frente aos principais pilares de Segurança
-            da Informação, Redes, NOC e SOC: a área preenchida mostra o que já pratiquei
-            com evidência e o espaço externo representa o caminho de especialização.
+            Tecnologias, conceitos e ferramentas organizados por frente. A área azul
+            representa a prática atual; o anel externo representa o nível especialista.
           </p>
         </div>
 
@@ -288,7 +311,7 @@ export default function SkillsRadar({
               viewBox="0 0 560 430"
               className="h-auto w-full max-w-[540px] select-none"
               role="img"
-              aria-label="Gráfico radar de habilidades técnicas comparando nível atual com metas de especialização em NOC e SOC"
+              aria-label="Gráfico radar de habilidades técnicas comparando prática atual com metas de especialização"
             >
               <defs>
                 <radialGradient id="radarFill" cx="50%" cy="50%" r="55%">
@@ -297,7 +320,6 @@ export default function SkillsRadar({
                 </radialGradient>
               </defs>
 
-              {/* Anéis concêntricos da roda */}
               {RINGS.map((ring) => {
                 const r = MAX_R * ring.ratio;
                 const ringPoints = RADAR_DOMAINS.map((_, i) =>
@@ -326,7 +348,6 @@ export default function SkillsRadar({
                 );
               })}
 
-              {/* Raios (eixos da roda) */}
               {RADAR_DOMAINS.map((domain, i) => {
                 const outer = polarToCartesian(i, RADAR_DOMAINS.length, MAX_R);
                 const isSelected = i === activeIndex;
@@ -338,14 +359,13 @@ export default function SkillsRadar({
                     x2={outer.x}
                     y2={outer.y}
                     stroke={
-                      isSelected ? "var(--accent-strong)" : "var(--border)"
+                      isSelected ? "var(--cyan-node)" : "var(--border)"
                     }
-                    strokeWidth={isSelected ? "1.8" : "1"}
+                    strokeWidth={isSelected ? "2" : "1"}
                   />
                 );
               })}
 
-              {/* Polígono do nível atual */}
               <motion.polygon
                 points={polygonPoints}
                 fill="url(#radarFill)"
@@ -359,7 +379,7 @@ export default function SkillsRadar({
                 style={{ transformOrigin: `${CX}px ${CY}px` }}
               />
 
-              {/* Pontos clicáveis nas pontas + rótulos */}
+              {/* Rótulos clicáveis + bolinha limpa apenas no eixo selecionado */}
               {RADAR_DOMAINS.map((domain, i) => {
                 const pt = dataPoints[i];
                 const labelPt = polarToCartesian(
@@ -394,22 +414,10 @@ export default function SkillsRadar({
                       <circle
                         cx={pt.x}
                         cy={pt.y}
-                        r={11}
-                        fill="var(--accent-soft)"
-                        stroke="var(--accent-strong)"
-                        strokeWidth="1.2"
+                        r={5}
+                        fill="var(--cyan-node)"
                       />
                     )}
-                    <circle
-                      cx={pt.x}
-                      cy={pt.y}
-                      r={isSelected ? 6 : 4.5}
-                      fill={
-                        isSelected ? "var(--cyan-node)" : "var(--accent-strong)"
-                      }
-                      stroke="var(--bg)"
-                      strokeWidth="2"
-                    />
                     <text
                       x={labelPt.x}
                       y={labelPt.y}
@@ -436,7 +444,6 @@ export default function SkillsRadar({
               })}
             </svg>
 
-            {/* Botões rápidos dos 6 eixos */}
             <div className="mt-2 flex flex-wrap justify-center gap-1.5">
               {RADAR_DOMAINS.map((domain, idx) => {
                 const selected = idx === activeIndex;
@@ -457,14 +464,9 @@ export default function SkillsRadar({
                 );
               })}
             </div>
-
-            <p className="mt-3 text-center text-[11px] text-[var(--text-subtle)]">
-              Escala de referência: anel externo = nível especialista · área azul =
-              prática atual verificada.
-            </p>
           </div>
 
-          {/* Painel lateral: Já praticado vs. Em estudo */}
+          {/* Painel lateral: coleção de tags com ícones */}
           <div className="glass-panel rounded-2xl p-5 sm:p-6">
             <AnimatePresence mode="wait">
               <motion.div
@@ -474,94 +476,87 @@ export default function SkillsRadar({
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.18 }}
               >
-                <div className="mb-4 flex items-center justify-between gap-3 border-b border-[var(--border)] pb-4">
-                  <div className="flex items-center gap-3">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--border-strong)] bg-[var(--accent-soft)] text-[var(--accent-strong)]">
-                      {DOMAIN_ICONS[activeDomain.id]}
-                    </span>
-                    <div>
-                      <h3 className="font-display text-xl font-bold">
-                        {activeDomain.title}
-                      </h3>
-                      <p className="text-xs text-[var(--text-muted)]">
-                        {activeDomain.summary}
-                      </p>
-                    </div>
+                <div className="mb-5 flex items-center gap-3 border-b border-[var(--border)] pb-4">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--border-strong)] bg-[var(--accent-soft)] text-[var(--accent-strong)]">
+                    {DOMAIN_ICONS[activeDomain.id]}
+                  </span>
+                  <div>
+                    <h3 className="font-display text-xl font-bold">
+                      {activeDomain.title}
+                    </h3>
+                    <p className="font-mono-tech text-xs text-[var(--accent-strong)]">
+                      {activeDomain.stageLabel}
+                    </p>
                   </div>
                 </div>
 
-                {/* Já praticado / com evidência */}
+                {/* Tags praticadas com ícones */}
                 <div>
-                  <p className="font-mono-tech mb-2.5 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--accent-strong)]">
+                  <p className="font-mono-tech mb-3 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--accent-strong)]">
                     <CheckCircle2 className="h-3.5 w-3.5" />
-                    Já praticado ({activeDomain.stageLabel})
+                    Tecnologias e conceitos
                   </p>
-                  <ul className="space-y-2">
-                    {activeDomain.practiced.map((item) => {
-                      const row = (
-                        <div className="flex flex-1 flex-wrap items-center justify-between gap-2">
-                          <span className="text-sm font-medium text-[var(--text)]">
-                            {item.name}
-                          </span>
-                          <span className="font-mono-tech inline-flex items-center gap-1 text-[11px] text-[var(--accent-strong)]">
-                            {item.proofLabel}
-                            {item.href && (
-                              <ExternalLink className="h-3 w-3 shrink-0" />
-                            )}
-                            {item.internalAction === "pokelab" && (
-                              <FileSearch className="h-3 w-3 shrink-0" />
-                            )}
-                          </span>
-                        </div>
-                      );
-
-                      return (
-                        <li key={item.name}>
-                          {item.href ? (
-                            <a
-                              href={item.href}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="flex rounded-xl border border-[var(--border)]/60 bg-[var(--bg-elevated)]/70 px-3.5 py-2.5 transition-all hover:border-[var(--border-strong)] hover:bg-[var(--accent-soft)]"
-                            >
-                              {row}
-                            </a>
-                          ) : item.internalAction === "pokelab" ? (
-                            <button
-                              type="button"
-                              onClick={onOpenPokelab}
-                              className="flex w-full rounded-xl border border-[var(--border)]/60 bg-[var(--bg-elevated)]/70 px-3.5 py-2.5 text-left transition-all hover:border-[var(--border-strong)] hover:bg-[var(--accent-soft)]"
-                            >
-                              {row}
-                            </button>
-                          ) : (
-                            <div className="flex rounded-xl border border-[var(--border)]/50 bg-[var(--bg-elevated)]/55 px-3.5 py-2.5">
-                              {row}
-                            </div>
-                          )}
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </div>
-
-                {/* Em estudo / próximos passos */}
-                <div className="mt-5 border-t border-[var(--border)] pt-4">
-                  <p className="font-mono-tech mb-2.5 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-                    <Compass className="h-3.5 w-3.5 text-[var(--cyan-node)]" />
-                    Em estudo / próximos passos
-                  </p>
-                  <ul className="space-y-1.5">
-                    {activeDomain.studying.map((goal) => (
-                      <li
-                        key={goal}
-                        className="rounded-lg border border-dashed border-[var(--border)] px-3 py-2 text-xs leading-relaxed text-[var(--text-muted)] sm:text-sm"
+                  <div className="flex flex-wrap gap-2">
+                    {activeDomain.practiced.map((skill) => (
+                      <span
+                        key={skill.label}
+                        className="font-mono-tech inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--accent-soft)] px-3 py-1.5 text-xs font-medium text-[var(--text)]"
                       >
-                        {goal}
-                      </li>
+                        {skill.icon}
+                        {skill.label}
+                      </span>
                     ))}
-                  </ul>
+                  </div>
                 </div>
+
+                {/* Tags em estudo com ícones */}
+                <div className="mt-6 border-t border-[var(--border)] pt-5">
+                  <p className="font-mono-tech mb-3 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                    <Compass className="h-3.5 w-3.5 text-[var(--cyan-node)]" />
+                    Em estudo
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {activeDomain.studying.map((topic) => (
+                      <span
+                        key={topic.label}
+                        className="font-mono-tech inline-flex items-center gap-1.5 rounded-lg border border-dashed border-[var(--border)] bg-[var(--bg-elevated)]/60 px-3 py-1.5 text-xs text-[var(--text-muted)]"
+                      >
+                        {topic.icon}
+                        {topic.label}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Links de evidência */}
+                {activeDomain.proofs.length > 0 && (
+                  <div className="mt-6 flex flex-wrap gap-2 border-t border-[var(--border)] pt-4">
+                    {activeDomain.proofs.map((proof) =>
+                      proof.href ? (
+                        <a
+                          key={proof.label}
+                          href={proof.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] px-3 py-1.5 text-xs font-medium text-[var(--accent-strong)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--accent-soft)]"
+                        >
+                          {proof.label}
+                          <ExternalLink className="h-3.5 w-3.5" />
+                        </a>
+                      ) : (
+                        <button
+                          key={proof.label}
+                          type="button"
+                          onClick={onOpenPokelab}
+                          className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-3 py-1.5 text-xs font-medium text-white transition-all hover:brightness-110"
+                        >
+                          <FileSearch className="h-3.5 w-3.5" />
+                          {proof.label}
+                        </button>
+                      )
+                    )}
+                  </div>
+                )}
               </motion.div>
             </AnimatePresence>
           </div>

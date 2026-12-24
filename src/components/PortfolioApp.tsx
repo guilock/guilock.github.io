@@ -1,11 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion, MotionConfig } from "framer-motion";
+import { motion, MotionConfig } from "framer-motion";
 import {
   Activity,
   ArrowDownRight,
-  ArrowRight,
   ArrowUpRight,
   BookOpen,
   Download,
@@ -34,67 +33,11 @@ const WHAT_I_DO_ICONS: Record<string, React.ReactNode> = {
   logs: <FileText className="h-5 w-5" />,
 };
 
-const WHAT_I_DO_DETAILS: Record<
-  string,
-  {
-    tools: string[];
-    detail: string;
-    targetSection: string;
-    targetLabel: string;
-    radarId: string;
-  }
-> = {
-  redes: {
-    tools: ["TCP/IP", "ARP", "DHCP", "Packet Tracer", "Ping"],
-    detail:
-      "Diagnóstico por camadas, endereçamento IP/subnetting e labs 04–07 publicados no GitHub.",
-    targetSection: "#skills",
-    targetLabel: "Ver no Mapa de Skills",
-    radarId: "redes",
-  },
-  noc: {
-    tools: ["Postman", "Excel", "Power BI", "SLAs", "Chamados"],
-    detail:
-      "Acompanhamento de integrações via API, leitura de indicadores operacionais e tratativa ponta a ponta.",
-    targetSection: "#skills",
-    targetLabel: "Ver prática operacional",
-    radarId: "operacao",
-  },
-  soc: {
-    tools: ["Phishing", "SPF/DKIM/DMARC", "MITRE ATT&CK", "TryHackMe SOC"],
-    detail:
-      "Triagem de alertas de nível 1, análise passiva de cabeçalhos/DNS e 5 badges no simulador SOC.",
-    targetSection: "#projetos",
-    targetLabel: "Ver caso POKELAB",
-    radarId: "soc",
-  },
-  logs: {
-    tools: ["Logs de sistema", "Sigma", "Wazuh", "Correlação"],
-    detail:
-      "Investigação de causa raiz em erros de integração no trabalho e estudo de detecção com Sigma/Wazuh.",
-    targetSection: "#skills",
-    targetLabel: "Ver SIEM & Detecção",
-    radarId: "siem",
-  },
-};
-
 export default function PortfolioApp() {
   const [pokelabOpen, setPokelabOpen] = useState(false);
-  const [activeFront, setActiveFront] = useState<string | null>(null);
-  const [selectedRadarDomain, setSelectedRadarDomain] = useState<
-    string | undefined
-  >(undefined);
 
   const openPokelab = () => {
     setPokelabOpen(true);
-  };
-
-  const handleFrontNavigate = (radarId: string, targetSection: string) => {
-    setSelectedRadarDomain(radarId);
-    const el = document.querySelector(targetSection);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth" });
-    }
   };
 
   return (
@@ -179,7 +122,7 @@ export default function PortfolioApp() {
             <div className="mx-auto max-w-6xl px-4 sm:px-6">
               <div className="mb-10">
                 <p className="font-mono-tech mb-2 text-xs uppercase tracking-[0.2em] text-[var(--accent-strong)]">
-                  Frentes técnicas · passe o mouse ou clique
+                  Frentes técnicas
                 </p>
                 <h2 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
                   O que eu faço
@@ -187,100 +130,33 @@ export default function PortfolioApp() {
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                {WHAT_I_DO.map((card, idx) => {
-                  const extra = WHAT_I_DO_DETAILS[card.id];
-                  const isExpanded = activeFront === card.id;
-                  return (
-                    <motion.div
-                      key={card.id}
-                      layout
-                      initial={{ opacity: 0, y: 16 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true, amount: 0.25 }}
-                      transition={{ duration: 0.28, delay: idx * 0.05 }}
-                      onMouseEnter={() => setActiveFront(card.id)}
-                      onMouseLeave={() =>
-                        setActiveFront((prev) => (prev === card.id ? null : prev))
-                      }
-                      onClick={() =>
-                        setActiveFront((prev) => (prev === card.id ? null : card.id))
-                      }
-                      role="button"
-                      tabIndex={0}
-                      onKeyDown={(e) => {
-                        if (e.key === "Enter" || e.key === " ") {
-                          e.preventDefault();
-                          setActiveFront((prev) =>
-                            prev === card.id ? null : card.id
-                          );
-                        }
-                      }}
-                      aria-expanded={isExpanded}
-                      className="glass-panel group cursor-pointer rounded-2xl p-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-strong)]"
-                    >
-                      <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--accent-soft)] text-[var(--accent-strong)] transition-transform duration-200 group-hover:scale-105">
-                        {WHAT_I_DO_ICONS[card.id]}
-                      </span>
-                      <h3 className="font-display mt-4 text-lg font-semibold">
-                        {card.title}
-                      </h3>
-                      <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
-                        {card.description}
-                      </p>
-
-                      <AnimatePresence initial={false}>
-                        {isExpanded && extra && (
-                          <motion.div
-                            initial={{ opacity: 0, height: 0 }}
-                            animate={{ opacity: 1, height: "auto" }}
-                            exit={{ opacity: 0, height: 0 }}
-                            transition={{ duration: 0.18 }}
-                            className="overflow-hidden"
-                          >
-                            <div className="mt-4 border-t border-[var(--border)] pt-3.5">
-                              <div className="flex flex-wrap gap-1.5">
-                                {extra.tools.map((t) => (
-                                  <span
-                                    key={t}
-                                    className="font-mono-tech rounded-md border border-[var(--border)] bg-[var(--bg-elevated)] px-2 py-0.5 text-[10.5px] text-[var(--accent-strong)]"
-                                  >
-                                    {t}
-                                  </span>
-                                ))}
-                              </div>
-                              <p className="mt-2.5 text-xs leading-relaxed text-[var(--text-muted)]">
-                                {extra.detail}
-                              </p>
-                              <button
-                                type="button"
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  handleFrontNavigate(
-                                    extra.radarId,
-                                    extra.targetSection
-                                  );
-                                }}
-                                className="font-mono-tech mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent-strong)] hover:underline"
-                              >
-                                {extra.targetLabel}
-                                <ArrowRight className="h-3.5 w-3.5" />
-                              </button>
-                            </div>
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
-                    </motion.div>
-                  );
-                })}
+                {WHAT_I_DO.map((card, idx) => (
+                  <motion.div
+                    key={card.id}
+                    initial={{ opacity: 0, y: 16 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    whileHover={{ y: -4 }}
+                    viewport={{ once: true, amount: 0.25 }}
+                    transition={{ duration: 0.25, delay: idx * 0.05 }}
+                    className="glass-panel group rounded-2xl p-5"
+                  >
+                    <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--accent-soft)] text-[var(--accent-strong)] transition-transform duration-200 group-hover:scale-105">
+                      {WHAT_I_DO_ICONS[card.id]}
+                    </span>
+                    <h3 className="font-display mt-4 text-lg font-semibold">
+                      {card.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
+                      {card.description}
+                    </p>
+                  </motion.div>
+                ))}
               </div>
             </div>
           </section>
 
           {/* 3. GRÁFICO RADAR DE SKILLS */}
-          <SkillsRadar
-            onOpenPokelab={openPokelab}
-            selectedDomainId={selectedRadarDomain}
-          />
+          <SkillsRadar onOpenPokelab={openPokelab} />
 
           {/* 4. PROJETOS E CASOS */}
           <ProjectsSection
